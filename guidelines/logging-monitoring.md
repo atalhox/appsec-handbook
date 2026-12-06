@@ -1,5 +1,7 @@
 # Logs e monitoramento
 
+> Última revisão: 2026-12
+
 Referências: [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html), [OWASP Logging Vocabulary](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html).
 
 ## Registre (eventos de segurança)

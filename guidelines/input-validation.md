@@ -1,5 +1,7 @@
 # Validação de entrada e prevenção de injeção
 
+> Última revisão: 2026-12
+
 Referências: [Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html), [SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html), [XSS Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html), [SSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html), [File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).
 
 **Entrada externa** é tudo que vem de fora: corpo, query, headers, cookies, arquivos, webhooks, respostas de APIs de terceiros, mensagens de fila e saída de LLM.
@@ -37,6 +39,21 @@ db.query(`SELECT * FROM users WHERE email = '${email}'`);
 db.query("SELECT * FROM users WHERE email = $1", [email]);
 ```
 
+```go
+// ❌ fmt.Sprintf("SELECT id FROM users WHERE email = '%s'", email)
+// ✅ database/sql com placeholder
+row := db.QueryRowContext(ctx, "SELECT id FROM users WHERE email = $1", email)
+```
+
+```java
+// ❌ stmt.executeQuery("SELECT id FROM users WHERE email = '" + email + "'");
+// ✅ PreparedStatement
+try (PreparedStatement ps = conn.prepareStatement("SELECT id FROM users WHERE email = ?")) {
+    ps.setString(1, email);
+    try (ResultSet rs = ps.executeQuery()) { /* ... */ }
+}
+```
+
 - Nomes de coluna e ordenação dinâmicos: mapeie para uma allowlist (`{ name: "name", date: "created_at" }`).
 - MongoDB: rejeite objetos onde se espera string (`{ "$ne": null }`). O schema resolve isso.
 - Raw queries do ORM (`$queryRawUnsafe`, `.raw()`, `extra()`) exigem revisão.
@@ -57,6 +74,16 @@ os.system(f"convert {filename} out.png")
 subprocess.run(["convert", "--", filename, "out.png"], check=True, timeout=30)
 ```
 
+```go
+// ✅ exec.CommandContext não passa por shell; "--" impede que o nome vire opção
+cmd := exec.CommandContext(ctx, "convert", "--", filename, "out.png")
+```
+
+```java
+// ✅ ProcessBuilder com lista de argumentos (nunca Runtime.exec(String) com concatenação)
+Process p = new ProcessBuilder("convert", "--", filename, "out.png").start();
+```
+
 Melhor ainda: use uma biblioteca em vez de chamar o binário.
 
 ## 5. Path traversal
@@ -66,6 +93,14 @@ import path from "node:path";
 const base = path.resolve("/srv/uploads");
 const target = path.resolve(base, userPath);
 if (!target.startsWith(base + path.sep)) throw new Error("caminho inválido");
+```
+
+```go
+// Go 1.24+: os.Root confina todas as operações ao diretório, inclusive symlinks
+root, err := os.OpenRoot("/srv/uploads")
+if err != nil { return err }
+defer root.Close()
+f, err := root.Open(userPath) // erro se userPath sair do diretório
 ```
 
 ## 6. SSRF (o servidor busca uma URL do usuário)
@@ -92,3 +127,17 @@ if (!target.startsWith(base + path.sep)) throw new Error("caminho inválido");
 ## 9. Redirecionamentos
 
 Redirecione só para caminhos relativos ou para uma allowlist de domínios (evita open redirect, usado em phishing e no roubo de tokens OAuth).
+
+## 10. ReDoS e prototype pollution
+
+- **ReDoS (CWE-1333):** expressões regulares com quantificadores aninhados (`(a+)+`, `(.*)*`) podem levar segundos ou minutos numa entrada maliciosa. Limite o tamanho da entrada **antes** da regex, evite construir regex com entrada do usuário (ou escape com uma função própria do runtime) e prefira motores sem backtracking (RE2, `re2`/`google-re2` em Python, `regexp` do Go).
+- **Prototype pollution (CWE-1321, JavaScript):** um JSON com `"__proto__"` ou `"constructor"` mesclado num objeto pode alterar todos os objetos da aplicação. Valide com schema estrito (`.strict()` no Zod), use `Map` ou `Object.create(null)` para dicionários com chaves do usuário e evite funções de *deep merge* caseiras.
+
+```ts
+// ❌ merge recursivo de entrada do usuário
+deepMerge(config, req.body); // {"__proto__": {"isAdmin": true}}
+
+// ✅ só os campos esperados, sem herança de protótipo
+const prefs = Prefs.parse(req.body);                 // schema estrito
+const byKey = new Map<string, string>(Object.entries(prefs.labels));
+```

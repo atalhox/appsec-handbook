@@ -1,5 +1,7 @@
 # Threat model: <nome da feature/sistema>
 
+> Última revisão: 2026-12
+>
 > Baseado no [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) e no [Threat Modeling Manifesto](https://www.threatmodelingmanifesto.org/). Responde a quatro perguntas: **O que estamos construindo? O que pode dar errado? O que vamos fazer a respeito? Fizemos um bom trabalho?**
 
 | Campo | Valor |
@@ -46,6 +48,7 @@ flowchart LR
 | T6 | **E**levation of privilege | | | | |
 
 Perguntas úteis:
+
 - Como alguém acessaria dados de outro usuário/tenant?
 - O que acontece se esta entrada for maliciosa, enorme ou malformada?
 - E se o serviço externo for comprometido ou ficar fora do ar?

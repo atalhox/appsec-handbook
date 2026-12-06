@@ -1,5 +1,7 @@
 # OWASP MASVS (Mobile)
 
+> Última revisão: 2026-12
+
 Fonte: <https://mas.owasp.org/MASVS/>. Testes: [MASTG](https://mas.owasp.org/MASTG/).
 
 | Grupo | Foco | Controles essenciais |

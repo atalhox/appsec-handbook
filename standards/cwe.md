@@ -1,5 +1,7 @@
 # CWE: fraquezas mais relevantes para aplicações web
 
+> Última revisão: 2026-12
+
 Fontes: [CWE Top 25](https://cwe.mitre.org/top25/) (confira a edição mais recente para o ranking) e [catálogo CWE](https://cwe.mitre.org/).
 
 Scanners (Semgrep, CodeQL, SonarQube) classificam achados por CWE. Use esta tabela para saber onde está a orientação correspondente.
@@ -24,3 +26,17 @@ Scanners (Semgrep, CodeQL, SonarQube) classificam achados por CWE. Use esta tabe
 | CWE-327 / CWE-328 | Criptografia ou hash fracos | [cryptography](../guidelines/cryptography.md) |
 | CWE-400 / CWE-770 | Consumo descontrolado de recursos | [owasp-api-top10](owasp-api-top10.md) |
 | CWE-1104 | Uso de componentes sem manutenção | [dependencies](../guidelines/dependencies.md) |
+| CWE-601 | Open redirect | [input-validation](../guidelines/input-validation.md) |
+| CWE-611 | XML External Entities (XXE) | [input-validation](../guidelines/input-validation.md) |
+| CWE-1336 | Server-side template injection (SSTI) | [input-validation](../guidelines/input-validation.md) |
+| CWE-915 | Mass assignment | [authorization](../guidelines/authorization.md), [input-validation](../guidelines/input-validation.md) |
+| CWE-639 | Bypass de autorização por chave controlada pelo usuário (IDOR) | [authorization](../guidelines/authorization.md) |
+| CWE-384 | Session fixation | [authentication](../guidelines/authentication.md) |
+| CWE-307 | Sem limite de tentativas de autenticação | [authentication](../guidelines/authentication.md) |
+| CWE-345 / CWE-347 | Verificação de autenticidade ou assinatura ausente (webhooks, JWT) | [api-security](../guidelines/api-security.md), [cryptography](../guidelines/cryptography.md) |
+| CWE-209 | Mensagem de erro com informação sensível | [error-handling](../guidelines/error-handling.md) |
+| CWE-636 / CWE-755 | Falha aberta / tratamento incorreto de exceções | [error-handling](../guidelines/error-handling.md) |
+| CWE-1333 | ReDoS (expressão regular com backtracking exponencial) | [input-validation](../guidelines/input-validation.md) |
+| CWE-1321 | Prototype pollution | [input-validation](../guidelines/input-validation.md) |
+| CWE-284 / CWE-732 | Permissões amplas em recursos de nuvem | [cloud-iac](../guidelines/cloud-iac.md) |
+| CWE-1427 | Neutralização inadequada de entrada usada em prompts de LLM (prompt injection) | [ai-agents](../guidelines/ai-agents.md), [owasp-llm-top10](owasp-llm-top10.md) |

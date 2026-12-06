@@ -1,5 +1,7 @@
 # Gerenciamento de segredos
 
+> Última revisão: 2026-12
+
 Referência: [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html).
 
 Segredo é tudo que dá acesso: chaves de API, senhas de banco, tokens, chaves privadas, client secrets OAuth, webhooks assinados e connection strings.
@@ -35,6 +37,7 @@ Segredo é tudo que dá acesso: chaves de API, senhas de banco, tokens, chaves p
 RUN --mount=type=secret,id=npm_token \
     NPM_TOKEN=$(cat /run/secrets/npm_token) npm ci
 ```
+
 ```bash
 docker build --secret id=npm_token,env=NPM_TOKEN .
 ```
