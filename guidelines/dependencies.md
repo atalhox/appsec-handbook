@@ -8,7 +8,7 @@ Referências: [OWASP Top 10:2025 A03](https://owasp.org/Top10/), [SLSA](https://
 
 - **Lockfile sempre versionado** (`package-lock.json`, `pnpm-lock.yaml`, `poetry.lock`, `uv.lock`). No CI, instale de forma reprodutível: `npm ci`, `pnpm install --frozen-lockfile`, `uv sync --locked`.
 - **Antes de adicionar um pacote:** ele é necessário? É mantido? Quantos downloads tem? O nome está exato (typosquatting, *slopsquatting* de nomes inventados por IA)? Confira o [Scorecard](https://scorecard.dev/).
-- **Atualizações automáticas** com Dependabot ou Renovate ([`configs/ci/dependabot.yml`](../configs/ci/dependabot.yml)). Considere um *cooldown* de alguns dias antes de adotar versões novas, para evitar pacotes comprometidos recém-publicados.
+- **Atualizações automáticas** com Dependabot ou Renovate ([`configs/ci/dependabot.yml`](../configs/ci/dependabot.yml)). Use um *cooldown* de pelo menos 7 dias antes de adotar versões novas, para evitar pacotes comprometidos recém-publicados (a regra `dependabot-missing-cooldown` do Semgrep `p/default` exige 7).
 - **SCA no CI:** `npm audit`, `pip-audit`, `osv-scanner` e Trivy. Falhe o build em vulnerabilidade crítica ou alta com correção disponível.
 - **Scripts de instalação:** desabilite quando possível (`npm config set ignore-scripts true`, ou `onlyBuiltDependencies` no pnpm).
 - **GitHub Actions:**
