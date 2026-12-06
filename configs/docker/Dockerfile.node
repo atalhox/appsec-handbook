@@ -17,7 +17,8 @@ RUN npm ci --ignore-scripts
 COPY . .
 RUN npm run build
 
-# Alternativa ainda mais enxuta: gcr.io/distroless/nodejs22-debian12 (sem shell)
+# Alternativa ainda mais enxuta: gcr.io/distroless/nodejs<versão>-debian<versão> (sem shell),
+# com a mesma versão major do Node usada acima.
 FROM node:26-bookworm-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
