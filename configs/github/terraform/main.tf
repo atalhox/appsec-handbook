@@ -74,7 +74,8 @@ resource "github_repository_ruleset" "default_branch" {
         dynamic "required_check" {
           for_each = var.required_status_checks
           content {
-            context = required_check.value
+            context        = required_check.value
+            integration_id = var.status_checks_integration_id
           }
         }
       }

@@ -12,8 +12,13 @@ Se você copiou arquivos para um projeto, procure aqui por **Corrigido** e **Mud
 - `lychee.toml`: o site do handbook voltou a ser checado, agora que o GitHub Pages está ligado.
 - `configs/docker/Dockerfile.node`: o comentário do distroless não fixa mais a versão 22.
 
+### Adicionado
+
+- Checks do CI obrigatórios na `main`: `terraform.tfvars.example` traz a lista dos checks deste repositório, e os checks passam a ser exigidos do app GitHub Actions (`status_checks_integration_id`).
+
 ### Mudou
 
+- O job do site agora se chama `Site (mkdocs build)` (antes, `build`).
 - Imagens base dos exemplos atualizadas pelo Dependabot: `node:26-bookworm-slim` (Node.js 26, LTS desde outubro de 2026) e `python:3.15-slim` (Python 3.15.0, lançado em outubro de 2026).
 - Instalação das skills: pelo `.zip` de cada release ou gerando `assets/` antes de copiar de um clone.
 
