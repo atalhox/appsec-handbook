@@ -1,7 +1,47 @@
 version: 2
 updates:
+  # Actions dos workflows do repo e do exemplo em configs/ci
   - package-ecosystem: github-actions
     directories: ["/", "/configs/ci"]
     schedule: { interval: weekly }
+    cooldown:
+      default-days: 3
     groups:
       actions: { patterns: ["*"] }
+
+  # Imagens base dos Dockerfiles de exemplo (Dockerfile.node, Dockerfile.python, uv)
+  - package-ecosystem: docker
+    directory: /configs/docker
+    schedule: { interval: weekly }
+    cooldown:
+      default-days: 3
+
+  # Provider do GitHub no exemplo em Terraform
+  - package-ecosystem: terraform
+    directory: /configs/github/terraform
+    schedule: { interval: monthly }
+
+  # Hooks do exemplo de pre-commit (rev:)
+  - package-ecosystem: pre-commit
+    directories: ["/", "/configs/pre-commit"]
+    schedule: { interval: weekly }
+    cooldown:
+      default-days: 3
+
+  # Ferramentas que checam os exemplos em TypeScript
+  - package-ecosystem: npm
+    directory: /tools/ts-check
+    schedule: { interval: monthly }
+    cooldown:
+      default-days: 7
+    groups:
+      ts-check: { patterns: ["*"] }
+
+  # Dependências do site (tools/site-requirements.txt, com hashes)
+  - package-ecosystem: pip
+    directory: /tools
+    schedule: { interval: monthly }
+    cooldown:
+      default-days: 7
+    groups:
+      site: { patterns: ["*"] }

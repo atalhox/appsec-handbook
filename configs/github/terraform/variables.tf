@@ -22,3 +22,9 @@ variable "required_approvals" {
   type        = number
   default     = 1
 }
+
+variable "required_status_checks" {
+  description = "Nomes dos checks do CI que precisam passar antes de mudar a branch padrão (ex.: \"Secret scan (gitleaks)\"). Lista vazia desliga a regra."
+  type        = list(string)
+  default     = []
+}

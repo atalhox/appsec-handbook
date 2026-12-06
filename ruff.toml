@@ -1,0 +1,15 @@
+# ruff: lint dos exemplos em Python (configs/, skills/) e dos scripts de tools/.
+line-length = 140
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "B", "UP", "S", "C4", "DTZ"]
+ignore = [
+  "S603", "S607", # subprocess com lista fixa de argumentos em tools/
+]
+
+[lint.per-file-ignores]
+"configs/http-headers/fastapi.py" = ["S104"]
+
+[lint.pycodestyle]
+max-line-length = 180 # textos em Markdown dentro de strings

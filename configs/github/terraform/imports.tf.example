@@ -18,3 +18,13 @@ import {
   to = github_repository_ruleset.default_branch["appsec-handbook"]
   id = "appsec-handbook:28872143"
 }
+
+import {
+  to = github_repository_dependabot_security_updates.this["appsec-handbook"]
+  id = "appsec-handbook"
+}
+
+import {
+  to = github_workflow_repository_permissions.this["appsec-handbook"]
+  id = "appsec-handbook"
+}

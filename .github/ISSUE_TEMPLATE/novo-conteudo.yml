@@ -1,0 +1,21 @@
+name: Sugerir conteúdo novo
+description: Guia, standard, configuração, template ou skill que falta.
+labels: ["conteúdo"]
+body:
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      options: [Guia, Standard, Configuração, Checklist, Template, Skill, Outro]
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que falta e por quê
+    validations:
+      required: true
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Fontes oficiais

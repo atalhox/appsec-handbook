@@ -3,7 +3,7 @@ owner = "atalhox"
 
 repositories = {
   "appsec-handbook" = {
-    description = "Security baseline & AI-ready guidelines for building secure apps"
+    description = "Baseline de segurança de aplicações, pronto para pessoas e agentes de IA"
     visibility  = "public"
   }
   # "outro-repo" = { visibility = "private" }
@@ -11,3 +11,8 @@ repositories = {
 
 require_pull_request = false # mude para true quando o time crescer
 required_approvals   = 1
+
+# Nomes exatos dos jobs, como aparecem na aba Checks do PR.
+# Deixe vazio enquanto uma pessoa trabalha sozinha com push direto na main.
+required_status_checks = []
+# required_status_checks = ["gitleaks", "Markdown (markdownlint)", "Terraform (fmt + validate)"]

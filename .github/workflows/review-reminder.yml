@@ -1,0 +1,36 @@
+name: review-reminder
+
+# Trimestral: abre uma issue com os arquivos de revisão vencida e as fontes a reconferir.
+
+on:
+  schedule:
+    - cron: "23 12 2 1,4,7,10 *" # dia 2 de jan/abr/jul/out
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write # só para abrir a issue
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Gerar relatório
+        run: python3 tools/review_report.py --months 6 > report.md
+      - name: Abrir issue (se houver o que revisar e não houver issue aberta)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [ ! -s report.md ]; then echo "Tudo revisado."; exit 0; fi
+          gh label create revisão --color FBCA04 --description "Revisão periódica" 2>/dev/null || true
+          if [ -n "$(gh issue list --label revisão --state open --json number --jq '.[].number')" ]; then
+            echo "Já existe issue de revisão aberta."; exit 0
+          fi
+          gh issue create --title "Revisão trimestral do handbook ($(date +%Y-%m))" --label revisão --body-file report.md

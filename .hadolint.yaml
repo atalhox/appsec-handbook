@@ -1,0 +1,5 @@
+# hadolint: https://github.com/hadolint/hadolint
+failure-threshold: warning
+ignored:
+  # Imagens base fixadas por tag nos EXEMPLOS (o comentário pede digest em produção).
+  - DL3006

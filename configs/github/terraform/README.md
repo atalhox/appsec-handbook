@@ -1,5 +1,7 @@
 # Baseline de segurança do GitHub em Terraform
 
+> Última revisão: 2026-12
+
 Aplica as mesmas proteções a vários repositórios com um comando. Referência: [provider `integrations/github`](https://registry.terraform.io/providers/integrations/github/latest/docs) (v6.13).
 
 ## O que é configurado
@@ -9,7 +11,8 @@ Aplica as mesmas proteções a vários repositórios com um comando. Referência
 | Secret scanning + Push protection | `github_repository` → `security_and_analysis` |
 | Dependabot alerts | `github_repository_vulnerability_alerts` |
 | Dependabot security updates (PRs automáticos) | `github_repository_dependabot_security_updates` |
-| Regra da branch padrão (sem apagar, sem force push, PR opcional) | `github_repository_ruleset` |
+| Regra da branch padrão (sem apagar, sem force push, PR e status checks opcionais) | `github_repository_ruleset` |
+| `GITHUB_TOKEN` só leitura por padrão; Actions não aprova PR | `github_workflow_repository_permissions` |
 | Private vulnerability reporting | ⚠️ Sem recurso no provider. Use o comando abaixo |
 
 ## Pré-requisitos
@@ -47,9 +50,13 @@ terraform apply
 gh api -X PUT repos/<owner>/<repo>/private-vulnerability-reporting
 ```
 
+### Status checks obrigatórios
+
+Preencha `required_status_checks` com os nomes exatos dos jobs (como aparecem na aba *Checks* do PR). Com a lista preenchida, nada entra na branch padrão sem passar no CI, inclusive push direto: por isso o padrão é vazio enquanto uma pessoa trabalha sozinha.
+
 ## Estado (state)
 
-O arquivo `terraform.tfstate` pode conter dados sensíveis e **não deve ser commitado** (já está no `.gitignore`). Para uso em time, guarde o state num backend remoto com criptografia e trava, como HCP Terraform, S3 com DynamoDB ou GCS.
+O arquivo `terraform.tfstate` pode conter dados sensíveis e **não deve ser commitado** (já está no `.gitignore`). Para uso em time, guarde o state num backend remoto com criptografia e trava. Há exemplos para HCP Terraform, S3 (trava nativa com `use_lockfile`) e GCS em [`backend.tf.example`](backend.tf.example).
 
 ## Rodando no CI
 

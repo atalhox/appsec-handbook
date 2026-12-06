@@ -14,3 +14,7 @@ __pycache__/
 *.tfvars
 !*.tfvars.example
 crash.log
+
+# Site gerado (tools/build_site.py)
+docs/
+site/
