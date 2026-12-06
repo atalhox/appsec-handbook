@@ -1,0 +1,13 @@
+# Copie para terraform.tfvars e ajuste.
+owner = "atalhox"
+
+repositories = {
+  "appsec-handbook" = {
+    description = "Security baseline & AI-ready guidelines for building secure apps"
+    visibility  = "public"
+  }
+  # "outro-repo" = { visibility = "private" }
+}
+
+require_pull_request = false # mude para true quando o time crescer
+required_approvals   = 1

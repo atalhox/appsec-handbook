@@ -9,6 +9,7 @@ Configurações prontas para copiar. Revise e ajuste para o seu caso: **nenhuma 
 | [kubernetes/](kubernetes/) | Deployment com `securityContext` restritivo e NetworkPolicy deny-by-default |
 | [ci/](ci/) | GitHub Actions (CodeQL, Semgrep, gitleaks, Trivy, dependency review) e Dependabot |
 | [pre-commit/](pre-commit/) | Hooks para bloquear segredos antes do commit |
+| [github/terraform/](github/terraform/) | Proteções do GitHub (secret scanning, Dependabot, regra da `main`) como código |
 
 ## Sobre versões fixadas
 

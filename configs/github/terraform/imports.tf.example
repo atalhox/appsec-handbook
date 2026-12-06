@@ -1,0 +1,20 @@
+# Use quando os repositórios JÁ EXISTEM e foram configurados à mão.
+# Renomeie para imports.tf, rode `terraform plan` e confira que nada será recriado.
+# Depois do primeiro `terraform apply`, pode apagar este arquivo.
+#
+# O ID do ruleset aparece na URL da regra: github.com/<owner>/<repo>/settings/rules/<ID>
+
+import {
+  to = github_repository.this["appsec-handbook"]
+  id = "appsec-handbook"
+}
+
+import {
+  to = github_repository_vulnerability_alerts.this["appsec-handbook"]
+  id = "appsec-handbook"
+}
+
+import {
+  to = github_repository_ruleset.default_branch["appsec-handbook"]
+  id = "appsec-handbook:28872143"
+}

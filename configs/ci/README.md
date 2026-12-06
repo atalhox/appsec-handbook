@@ -7,6 +7,8 @@
 
 ## Ative também no GitHub (Settings)
 
+> Prefere configurar como código? Use o exemplo em Terraform: [`configs/github/terraform/`](../github/terraform/).
+
 - **Code security:** Dependabot alerts, Secret scanning e **Push protection**.
 - **Branch protection / Rulesets** na `main`: PR obrigatório, revisão de pelo menos 1 pessoa, status checks obrigatórios (os jobs acima), sem force push.
 - **Actions:** permissões padrão do `GITHUB_TOKEN` como *read-only*; exigir aprovação para workflows de forks.
