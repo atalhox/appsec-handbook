@@ -1,5 +1,7 @@
 # Autorização
 
+> Última revisão: 2026-12
+
 Referências: [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [OWASP IDOR Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html).
 
 Broken Access Control é o risco nº 1 do OWASP Top 10. Scanners raramente o encontram: ele precisa estar no design e nos testes.

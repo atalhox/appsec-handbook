@@ -4,11 +4,11 @@
 
 Este repositório reúne, em um só lugar:
 
-- **Padrões de referência** (OWASP Top 10, API Top 10, LLM Top 10, ASVS, MASVS, CWE) traduzidos em ações práticas.
-- **Guias** do que fazemos e do que não fazemos (autenticação, autorização, segredos, criptografia, logs, dependências, privacidade/LGPD).
+- **Padrões de referência** (OWASP Top 10, API Top 10, LLM Top 10, Agentic Top 10, ASVS com IDs oficiais, MASVS, CWE) traduzidos em ações práticas.
+- **Guias** do que fazemos e do que não fazemos (autenticação, autorização, segredos, criptografia, logs, erros, APIs e webhooks, agentes de IA e MCP, nuvem e IaC, dependências, testes, gestão de vulnerabilidades, privacidade/LGPD), com exemplos em TypeScript, Python, Go e Java.
 - **Configurações prontas** para copiar (headers HTTP, Docker, Kubernetes, CI/CD, pre-commit).
 - **Checklists** para novos projetos, revisão de PR e release.
-- **Templates** de threat model, spec de segurança e resposta a incidentes.
+- **Templates** de threat model, spec de segurança, resposta a incidentes e política de segurança (`SECURITY.md`).
 - **Contexto para IA**: `AGENTS.md`, `CLAUDE.md` e Agent Skills (`skills/*/SKILL.md`).
 
 ## Como usar
@@ -23,26 +23,33 @@ Este repositório reúne, em um só lugar:
 | Copiar uma configuração segura | [`configs/`](configs/) |
 | Modelar ameaças de uma feature | [`templates/threat-model.md`](templates/threat-model.md) |
 | Responder a um incidente | [`templates/incident-response.md`](templates/incident-response.md) |
+| Construir um app com agentes ou MCP | [`guidelines/ai-agents.md`](guidelines/ai-agents.md) |
+| Definir prazos de correção de vulnerabilidades | [`guidelines/vulnerability-management.md`](guidelines/vulnerability-management.md) |
+| Aplicar as proteções do GitHub em vários repositórios | [`configs/github/terraform/`](configs/github/terraform/) |
 
 ### Usando com agentes de IA
 
-- **Num projeto seu:** copie [`AGENTS.md`](AGENTS.md) para a raiz do projeto (ou referencie-o a partir do `AGENTS.md`/`CLAUDE.md` existente). Agentes de código como Claude Code, Codex, Cursor e outros leem esse arquivo automaticamente.
-- **Skills:** copie as pastas de [`skills/`](skills/) para o diretório de skills do seu agente (por exemplo, `.claude/skills/` no Claude Code). Cada skill tem um `SKILL.md` com frontmatter `name`/`description`.
+- **Num projeto seu:** copie [`AGENTS.md`](AGENTS.md) para a raiz do projeto. Agentes como Codex, Cursor e outros leem `AGENTS.md` automaticamente. No Claude Code, coloque a linha `@AGENTS.md` no `CLAUDE.md` para importar o arquivo (um link Markdown comum não é carregado).
+- **Skills:** copie as pastas de [`skills/`](skills/) para o diretório de skills do seu agente (por exemplo, `.claude/skills/` no Claude Code). Cada skill é autocontida: leva junto os guias de que precisa.
 - **Como base de conhecimento (RAG):** os arquivos são Markdown simples, com um tema por arquivo, prontos para indexar.
+- **Como site:** o conteúdo também é publicado com busca em <https://atalhox.github.io/appsec-handbook/> (ver [`mkdocs.yml`](mkdocs.yml)).
+- **Fixando uma versão:** use um release (tag `vAAAA.MM.N`) como submódulo ou referência, e acompanhe as mudanças no [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Estrutura
 
-```
+```text
 .
 ├── AGENTS.md              # Regras de segurança para agentes de IA
 ├── CLAUDE.md              # Aponta para AGENTS.md
 ├── SECURITY.md            # Como reportar vulnerabilidades neste repo
+├── CHANGELOG.md           # O que mudou em cada versão
 ├── standards/             # Padrões externos → ações práticas
 ├── guidelines/            # Como fazemos aqui, por tema
 ├── configs/               # Configurações prontas para copiar
 ├── checklists/            # Listas de verificação
 ├── templates/             # Threat model, spec, incidente
-└── skills/                # Agent Skills (SKILL.md)
+├── skills/                # Agent Skills autocontidas (SKILL.md + references/)
+└── tools/                 # Scripts de manutenção e validação do próprio repo
 ```
 
 ## Princípios
@@ -56,10 +63,7 @@ Este repositório reúne, em um só lugar:
 
 ## Contribuindo
 
-1. Abra uma issue ou PR.
-2. Um tema por arquivo. Seja prescritivo: o que fazer e o que nunca fazer, com exemplos de código.
-3. Cite a fonte oficial (OWASP, NIST, CWE, documentação do fornecedor) e a versão.
-4. **Nunca** inclua segredos reais, nomes de sistemas internos ou vulnerabilidades ainda não corrigidas.
+Veja [`CONTRIBUTING.md`](CONTRIBUTING.md). Em resumo: um tema por arquivo, prescritivo, com fonte oficial e versão, exemplos testados pelo CI, e **nunca** segredos reais, nomes de sistemas internos ou vulnerabilidades não corrigidas.
 
 ## Referências principais
 
@@ -67,11 +71,12 @@ Este repositório reúne, em um só lugar:
 - [OWASP ASVS 5.0](https://owasp.org/www-project-application-security-verification-standard/)
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
 - [OWASP API Security Top 10 (2023)](https://owasp.org/API-Security/)
-- [OWASP Top 10 for LLM Applications (2025)](https://genai.owasp.org/)
+- [OWASP Top 10 for LLM Applications (2025)](https://genai.owasp.org/llm-top-10/)
+- [OWASP Top 10 for Agentic Applications (2026)](https://genai.owasp.org/top-10-for-agentic-applications-2026/)
 - [OWASP MASVS](https://mas.owasp.org/MASVS/)
 - [CWE Top 25](https://cwe.mitre.org/top25/)
 - [NIST SSDF (SP 800-218)](https://csrc.nist.gov/projects/ssdf)
 
 ## Licença
 
-Código e configurações: [MIT](LICENSE). Documentação: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Código e configurações: [MIT](LICENSE). Documentação: [CC BY 4.0](LICENSE-docs).

@@ -1,0 +1,12 @@
+// Regras do markdownlint: https://github.com/DavidAnson/markdownlint
+{
+  "config": {
+    "default": true,
+    "MD013": false, // linhas longas são normais em prosa e tabelas
+    "MD060": false, // estilo de alinhamento de tabelas
+    "MD033": false, // HTML inline (ex.: <br>) é aceito
+    "MD024": { "siblings_only": true }, // títulos repetidos só entre irmãos
+    "MD010": { "code_blocks": false } // Go usa tabs
+  },
+  "ignores": [".github/pull_request_template.md", "**/node_modules/**", "site/**", "skills/*/references/**", "skills/*/assets/**"]
+}

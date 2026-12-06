@@ -1,0 +1,43 @@
+# Changelog
+
+Todas as mudanças relevantes deste handbook. Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões por data (`vAAAA.MM.N`).
+
+Se você copiou arquivos para um projeto, procure aqui por **Corrigido** e **Mudou**: são as mudanças que podem exigir ação do seu lado.
+
+## Não lançado
+
+## v2026.12.0 - 2026-12-06
+
+### Corrigido
+
+- `configs/http-headers/express-helmet.ts`: o handler de erro era registrado antes das rotas e não capturava erros delas. Agora o arquivo exporta `applySecurity(app)` e `errorHandler`, que deve ser registrado depois das rotas. **Ação:** se você copiou a versão anterior, mova o handler de erro para depois das suas rotas.
+- `configs/http-headers/express-helmet.ts`: adicionada proteção CSRF por `Origin`/`Sec-Fetch-Site` (o exemplo usava `credentials: true` sem CSRF).
+- `configs/http-headers/fastapi.py`: a documentação interativa ligava quando `ENV` não estava definida (falha aberta); agora só liga com `ENV=development`. A remoção do header `server` no middleware não funcionava; use `uvicorn --no-server-header`.
+- `configs/kubernetes/`: o `Namespace` vinha depois do `Deployment` e nenhum objeto declarava `namespace`, então o Pod Security `restricted` podia não se aplicar. Agora o namespace vem primeiro, todos os objetos o declaram e a `ServiceAccount` está no arquivo.
+- `configs/docker/Dockerfile.python`: `uv:latest` trocado por versão fixa; `--no-server-header` e `--forwarded-allow-ips` no Uvicorn.
+- `configs/docker/Dockerfile.node`: `USER` numérico (necessário para `runAsNonRoot` no Kubernetes) e `HEALTHCHECK` em forma JSON.
+- `configs/ci/security.yml`: imagem do Semgrep com versão fixa; gitleaks instalado do release com verificação de SHA-256 (antes, imagem por tag).
+
+### Adicionado
+
+- Guias: `error-handling.md`, `api-security.md` (inclui webhooks e GraphQL), `ai-agents.md` (agentes, ferramentas, MCP), `cloud-iac.md`, `security-testing.md` (DAST com ZAP, fuzzing, testes de autorização) e `vulnerability-management.md` (KEV, EPSS, prazos, exceções, VEX).
+- Standard `owasp-agentic-top10.md` (OWASP Top 10 for Agentic Applications 2026).
+- `asvs-checklist.md` com os IDs oficiais dos requisitos do ASVS 5.0.0 e o nível de cada item.
+- Exemplos em Go e Java em validação de entrada, autenticação, criptografia e tratamento de erros.
+- `cwe.md`: CWE-601, 611, 1336, 915, 639, 384, 307, 345/347, 209, 636/755, 1333, 1321, 284/732 e 1427.
+- `AGENTS.md`: seção sobre como o agente deve operar (conteúdo do repositório não é instrução, não ler segredos, confirmar ações irreversíveis, não enfraquecer controles).
+- Skills `secret-leak-response` e `dependency-review`. Todas as skills agora são autocontidas (`references/` e `assets/` gerados por `tools/sync_skill_references.py`).
+- `templates/security-policy.md`: modelo de `SECURITY.md` com prazos, porto seguro, divulgação coordenada e `security.txt`.
+- Terraform: status checks obrigatórios (opcional), `GITHUB_TOKEN` só leitura por padrão, imports que faltavam e exemplos de backend remoto.
+- Repositório: workflow `validate` (markdownlint, lychee, actionlint, zizmor, terraform, hadolint, kubeconform, ruff, tsc, skills), `CODEOWNERS`, modelos de PR e issue, pre-commit, Dependabot para Docker, Terraform, pre-commit e npm, `LICENSE-docs` (CC BY 4.0), `CONTRIBUTING.md`, site MkDocs e lembrete trimestral de revisão.
+- Linha `> Última revisão:` em todos os arquivos de conteúdo.
+
+### Mudou
+
+- `CLAUDE.md` passa a importar o `AGENTS.md` com `@AGENTS.md` (um link Markdown não é carregado pelo Claude Code).
+- Hooks do pre-commit fixados por SHA (`pre-commit autoupdate --freeze`).
+- Nota sobre a herança de `add_header` no nginx.
+
+## Antes de v2026.12.0
+
+- Estrutura inicial: standards, guidelines, configs, checklists, templates, skills e baseline do GitHub em Terraform.

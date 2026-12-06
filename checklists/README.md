@@ -1,5 +1,7 @@
 # Checklists
 
+> Última revisão: 2026-12
+
 | Checklist | Quando usar |
 |---|---|
 | [new-project.md](new-project.md) | Ao criar um repositório ou serviço |

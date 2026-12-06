@@ -1,0 +1,29 @@
+name: Recomendação incorreta ou desatualizada
+description: Algo no handbook está errado, inseguro ou mudou na fonte oficial.
+labels: ["correção"]
+body:
+  - type: input
+    id: arquivo
+    attributes:
+      label: Arquivo
+      placeholder: guidelines/cryptography.md
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que está errado
+      description: Cite o trecho e explique o risco de seguir a recomendação atual.
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte oficial (com versão)
+      placeholder: https://cheatsheetseries.owasp.org/... (consultado em AAAA-MM)
+    validations:
+      required: true
+  - type: textarea
+    id: sugestao
+    attributes:
+      label: Sugestão de correção

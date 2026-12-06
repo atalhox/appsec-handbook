@@ -3,7 +3,8 @@
 # Em produção, fixe as imagens por digest.
 
 FROM python:3.13-slim AS build
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+# Versão fixa (nunca :latest). O Dependabot (ecossistema docker) atualiza.
+COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
@@ -18,4 +19,6 @@ WORKDIR /app
 COPY --from=build --chown=app:app /app /app
 USER 10001
 EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+# --no-server-header: não anuncia o servidor.
+# --forwarded-allow-ips: só confie em X-Forwarded-* vindo do proxy. Ajuste à rede (CIDR) do seu proxy/ingress.
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header", "--proxy-headers", "--forwarded-allow-ips", "10.0.0.0/8"]

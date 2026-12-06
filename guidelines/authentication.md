@@ -1,5 +1,7 @@
 # Autenticação
 
+> Última revisão: 2026-12
+
 Referências: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html), [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
 
 ## Faça
@@ -54,4 +56,23 @@ hash_ = ph.hash(password)
 ph.verify(hash_, attempt)        # lança exceção se não confere
 if ph.check_needs_rehash(hash_):
     hash_ = ph.hash(attempt)     # atualiza parâmetros com o tempo
+```
+
+## Exemplo: hash de senha (Go)
+
+```go
+import "golang.org/x/crypto/bcrypt"
+
+// bcrypt aceita no máximo 72 bytes: recuse senhas maiores na validação (ou use Argon2id).
+hash, err := bcrypt.GenerateFromPassword([]byte(password), 12)
+err = bcrypt.CompareHashAndPassword(hash, []byte(attempt)) // nil = confere (tempo constante)
+```
+
+## Exemplo: hash de senha (Java, Spring Security)
+
+```java
+// Argon2id com os parâmetros recomendados pelo Spring Security 5.8+ (requer BouncyCastle)
+PasswordEncoder encoder = Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8();
+String hash = encoder.encode(password);
+boolean ok = encoder.matches(attempt, hash);
 ```

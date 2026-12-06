@@ -1,5 +1,7 @@
 # OWASP API Security Top 10 (2023)
 
+> Última revisão: 2026-12
+
 Fonte: <https://owasp.org/API-Security/editions/2023/en/0x11-t10/>
 
 | # | Risco | Como prevenir |

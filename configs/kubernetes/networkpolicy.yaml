@@ -1,9 +1,11 @@
 # Deny-by-default: bloqueia todo tráfego no namespace e libera só o necessário.
 # Requer um CNI com suporte a NetworkPolicy (Calico, Cilium etc.).
+# Aplique depois de deployment.yaml (que cria o namespace "app").
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: default-deny-all
+  namespace: app
 spec:
   podSelector: {}
   policyTypes: [Ingress, Egress]
@@ -13,6 +15,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: app-allow-ingress
+  namespace: app
 spec:
   podSelector:
     matchLabels: { app: app }
@@ -28,6 +31,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: app-allow-egress
+  namespace: app
 spec:
   podSelector:
     matchLabels: { app: app }

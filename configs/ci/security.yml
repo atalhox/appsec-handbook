@@ -2,6 +2,10 @@
 # Ajuste a matriz de linguagens do CodeQL e o caminho do Dockerfile.
 name: security
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
@@ -16,22 +20,34 @@ jobs:
   secrets:
     name: Secret scan (gitleaks)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      # Binário via container: dispensa a licença exigida pela gitleaks-action em organizações
+      # Binário oficial do release, conferido por SHA-256 (fixação equivalente a um SHA de commit).
+      # Dispensa a licença exigida pela gitleaks-action em organizações.
+      # Ao atualizar: troque a versão e o hash (arquivo gitleaks_<versão>_checksums.txt do release).
+      - name: Instalar gitleaks
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -sSfL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum --check --strict
+          tar -xzf gitleaks.tar.gz gitleaks
       - name: gitleaks
-        uses: docker://ghcr.io/gitleaks/gitleaks:v8.30.1
-        with:
-          args: git --redact --verbose --exit-code 1
+        run: ./gitleaks git --redact --verbose --exit-code 1
 
   sast-semgrep:
     name: SAST (Semgrep)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     container:
-      image: semgrep/semgrep
+      # Versão fixa. Em produção, acrescente o digest: semgrep/semgrep:1.188.0@sha256:...
+      image: semgrep/semgrep:1.188.0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,6 +57,7 @@ jobs:
   sast-codeql:
     name: SAST (CodeQL)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       security-events: write
@@ -62,6 +79,7 @@ jobs:
     name: Dependency review
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -73,6 +91,7 @@ jobs:
   trivy:
     name: Trivy (filesystem + IaC)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

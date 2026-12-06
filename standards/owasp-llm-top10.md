@@ -1,6 +1,10 @@
 # OWASP Top 10 for LLM Applications (2025)
 
+> Última revisão: 2026-12
+
 Fonte: <https://genai.owasp.org/llm-top-10/>
+
+Para agentes (planejamento, ferramentas, memória, MCP), veja também o [Agentic Top 10 (2026)](owasp-agentic-top10.md) e o guia [`guidelines/ai-agents.md`](../guidelines/ai-agents.md).
 
 | # | Risco | Como prevenir |
 |---|---|---|

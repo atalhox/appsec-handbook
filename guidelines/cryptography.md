@@ -1,5 +1,7 @@
 # Criptografia
 
+> Última revisão: 2026-12
+
 Referências: [OWASP Cryptographic Storage](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html), [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), [Mozilla Server Side TLS](https://wiki.mozilla.org/Security/Server_Side_TLS), [NIST SP 800-131A](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final).
 
 **Regra nº 1:** não implemente primitivas criptográficas. Use bibliotecas de alto nível (libsodium/PyNaCl, `cryptography` do Python, Web Crypto, Tink) e o KMS da sua nuvem.
@@ -45,4 +47,30 @@ pt = aes.decrypt(nonce, ct, associated_data)
 import { randomBytes, createHash } from "node:crypto";
 const token = randomBytes(32).toString("base64url");           // envie ao usuário
 const stored = createHash("sha256").update(token).digest("hex"); // guarde só o hash
+```
+
+## Exemplo: token aleatório (Go)
+
+```go
+import "crypto/rand"
+
+token := rand.Text() // Go 1.24+: 26 caracteres base32, 128 bits do CSPRNG
+// Versões anteriores: b := make([]byte, 32); _, _ = rand.Read(b); base64.RawURLEncoding.EncodeToString(b)
+```
+
+## Exemplo: AES-GCM e token aleatório (Java)
+
+```java
+SecureRandom rng = new SecureRandom();
+
+byte[] nonce = new byte[12];                       // único por mensagem
+rng.nextBytes(nonce);
+Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
+c.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(128, nonce)); // key: SecretKey de 256 bits, do KMS
+c.updateAAD(associatedData);
+byte[] ct = c.doFinal(plaintext);
+
+byte[] t = new byte[32];
+rng.nextBytes(t);
+String token = Base64.getUrlEncoder().withoutPadding().encodeToString(t);
 ```

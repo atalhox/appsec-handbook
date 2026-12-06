@@ -1,0 +1,12 @@
+# Quem revisa o quê. Com "Require review from Code Owners" no ruleset, estes
+# caminhos só mudam com aprovação dos donos listados.
+# Docs: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+*                    @atalhox
+
+# Superfícies sensíveis: o que agentes e pessoas copiam e executam
+/AGENTS.md           @atalhox
+/CLAUDE.md           @atalhox
+/skills/             @atalhox
+/configs/            @atalhox
+/.github/            @atalhox

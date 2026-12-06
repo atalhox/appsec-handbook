@@ -1,0 +1,21 @@
+# Configuração do lychee (verificador de links): https://lychee.cli.rs/
+# Links internos (relativos) e externos. Âncoras (#seção) também são conferidas.
+include_fragments = "anchor-only"
+max_concurrency = 8
+timeout = 20
+max_retries = 3
+# 403/429: sites que bloqueiam robôs ou limitam taxa. Não são links quebrados.
+accept = ["200..=299", "403", "429"]
+# Cópias geradas apontam para a main (arquivos novos só existem lá depois do merge).
+exclude_path = ["tools/ts-check/node_modules", "site", "skills/[^/]+/references", "skills/[^/]+/assets"]
+exclude = [
+  # Exemplos e placeholders, não links reais
+  '^https?://(localhost|127\.0\.0\.1)',
+  'example\.com',
+  # Página de reporte privado exige login
+  'github\.com/.*/security/advisories/new',
+  # Bloqueia conexões de fora do Brasil (runners do GitHub); o link é o oficial da LGPD
+  'planalto\.gov\.br',
+  # Site do handbook: existe depois que o GitHub Pages for ligado (workflow site.yml)
+  '^https://atalhox\.github\.io/appsec-handbook',
+]

@@ -1,5 +1,7 @@
 # Dependências e supply chain
 
+> Última revisão: 2026-12
+
 Referências: [OWASP Top 10:2025 A03](https://owasp.org/Top10/), [SLSA](https://slsa.dev/), [OpenSSF Scorecard](https://scorecard.dev/), [NIST SSDF](https://csrc.nist.gov/projects/ssdf).
 
 ## Faça

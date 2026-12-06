@@ -4,6 +4,8 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    cooldown:
+      default-days: 3
     groups:
       actions: { patterns: ["*"] }
 
@@ -25,3 +27,15 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }
+
+  # Hooks do .pre-commit-config.yaml (campo rev:)
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule: { interval: weekly }
+    cooldown:
+      default-days: 3
+
+  # Providers e módulos do Terraform/OpenTofu. Ajuste o diretório.
+  - package-ecosystem: terraform
+    directory: /infra
+    schedule: { interval: monthly }

@@ -1,0 +1,30 @@
+# State remoto, criptografado e com trava, para uso em time.
+# Renomeie para backend.tf, escolha UM dos blocos e rode `terraform init -migrate-state`.
+# Nunca commite terraform.tfstate: ele pode conter dados sensíveis.
+
+# Opção 1: HCP Terraform (antigo Terraform Cloud)
+# terraform {
+#   cloud {
+#     organization = "sua-organizacao"
+#     workspaces { name = "github-baseline" }
+#   }
+# }
+
+# Opção 2: AWS S3 com trava nativa (use_lockfile, Terraform >= 1.11)
+# terraform {
+#   backend "s3" {
+#     bucket       = "sua-empresa-terraform-state" # bucket privado, versionado, com Block Public Access
+#     key          = "github-baseline/terraform.tfstate"
+#     region       = "sa-east-1"
+#     encrypt      = true
+#     use_lockfile = true
+#   }
+# }
+
+# Opção 3: Google Cloud Storage (trava nativa)
+# terraform {
+#   backend "gcs" {
+#     bucket = "sua-empresa-terraform-state" # bucket privado, com versionamento
+#     prefix = "github-baseline"
+#   }
+# }

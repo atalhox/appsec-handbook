@@ -1,5 +1,7 @@
 # Privacidade e proteção de dados (LGPD)
 
+> Última revisão: 2026-12
+
 Referências: [Lei 13.709/2018 (LGPD)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm), [ANPD](https://www.gov.br/anpd/), [OWASP User Privacy Protection](https://cheatsheetseries.owasp.org/cheatsheets/User_Privacy_Protection_Cheat_Sheet.html).
 
 > Este guia é orientação técnica, não aconselhamento jurídico. Valide com o DPO (encarregado) ou com o jurídico.
