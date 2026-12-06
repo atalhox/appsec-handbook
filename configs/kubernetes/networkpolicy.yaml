@@ -1,0 +1,43 @@
+# Deny-by-default: bloqueia todo tráfego no namespace e libera só o necessário.
+# Requer um CNI com suporte a NetworkPolicy (Calico, Cilium etc.).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+# Libera entrada vinda do ingress controller na porta da app
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: app-allow-ingress
+spec:
+  podSelector:
+    matchLabels: { app: app }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: ingress-nginx }
+      ports: [{ port: 8000, protocol: TCP }]
+---
+# Libera saída só para DNS e para o banco
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: app-allow-egress
+spec:
+  podSelector:
+    matchLabels: { app: app }
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: kube-system }
+      ports: [{ port: 53, protocol: UDP }, { port: 53, protocol: TCP }]
+    - to:
+        - podSelector:
+            matchLabels: { app: postgres }
+      ports: [{ port: 5432, protocol: TCP }]
