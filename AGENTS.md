@@ -72,4 +72,4 @@ As regras acima tratam do código que você produz. Estas tratam de **como você
 
 - Rode lint, testes e os scanners configurados (Semgrep, gitleaks, auditoria de dependências).
 - No resumo da tarefa, diga explicitamente se ela tocou em autenticação, autorização, criptografia, entrada externa ou segredos.
-- Para revisões de segurança, use a skill `skills/security-review/`.
+- Para revisões de segurança de um PR, use a skill `skills/security-review/`. Para auditar e corrigir um repositório inteiro, `skills/repo-audit/`.

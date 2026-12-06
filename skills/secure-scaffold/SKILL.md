@@ -26,7 +26,7 @@ Aplique o baseline deste handbook ao projeto atual. **Não sobrescreva** arquivo
 | `.pre-commit-config.yaml` | `assets/pre-commit-config.yaml` | |
 | `.github/workflows/security.yml` | `assets/security.yml` | Ajuste a matriz do CodeQL às linguagens detectadas; remova jobs que não se aplicam |
 | `.github/dependabot.yml` | `assets/dependabot.yml` | Mantenha só os ecossistemas presentes |
-| Headers | `assets/http-headers/` | Escolha o arquivo do framework detectado |
+| Headers | `assets/http-headers/` | Escolha o arquivo do framework detectado. Next.js: `next.config.mjs` e `next-proxy.mjs` (salve como `proxy.js`, CSP com nonce). Express com webhooks: passe `webhookPaths` |
 | `Dockerfile` / `.dockerignore` | `assets/Dockerfile.*`, `assets/dockerignore` (renomeie para `.dockerignore`) | Só se o projeto usar containers |
 
 ## 3. Verificações no código existente (relatar, não corrigir sem pedir)

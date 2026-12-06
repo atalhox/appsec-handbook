@@ -29,4 +29,8 @@ Referências: [OWASP HTTP Headers Cheat Sheet](https://cheatsheetseries.owasp.or
 
 > **HSTS `preload`:** só adicione depois de confirmar que **todos** os subdomínios funcionam em HTTPS. Remover da lista de preload demora meses.
 
-Arquivos: [nginx.conf](nginx.conf) · [next.config.mjs](next.config.mjs) · [express-helmet.ts](express-helmet.ts) · [fastapi.py](fastapi.py)
+**Next.js (App Router):** a CSP fica em [next-proxy.mjs](next-proxy.mjs), salvo como `proxy.js` na raiz do projeto, com nonce por requisição. Uma CSP estática com `script-src 'self'` quebra a hidratação em produção, e trocar por `'unsafe-inline'` tira da CSP a proteção contra XSS. O nonce exige renderização sob demanda: veja os custos no comentário do arquivo.
+
+**Express e webhooks:** `applySecurity(app, { webhookPaths: ["/webhooks/"] })` tira essas rotas da checagem de CSRF por `Origin` e do `express.json`, porque o remetente é um servidor e a rota precisa do corpo bruto para verificar a assinatura HMAC ([api-security](../../guidelines/api-security.md)). Sem isso, o middleware de CSRF devolve 403 aos webhooks.
+
+Arquivos: [nginx.conf](nginx.conf) · [next.config.mjs](next.config.mjs) + [next-proxy.mjs](next-proxy.mjs) · [express-helmet.ts](express-helmet.ts) · [fastapi.py](fastapi.py)

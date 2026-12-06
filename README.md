@@ -17,6 +17,7 @@ Este repositório reúne, em um só lugar:
 |---|---|
 | Começar um projeto novo | [`checklists/new-project.md`](checklists/new-project.md) |
 | Revisar um PR | [`checklists/pr-review.md`](checklists/pr-review.md) |
+| Auditar e corrigir um repositório inteiro com um agente | [`skills/repo-audit`](skills/repo-audit/SKILL.md) |
 | Preparar um release | [`checklists/pre-release.md`](checklists/pre-release.md) |
 | Entender uma categoria de risco | [`standards/`](standards/) |
 | Saber "como fazemos X" | [`guidelines/`](guidelines/) |
