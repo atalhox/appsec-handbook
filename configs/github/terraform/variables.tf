@@ -23,6 +23,12 @@ variable "required_approvals" {
   default     = 1
 }
 
+variable "status_checks_integration_id" {
+  description = "App que precisa emitir os checks obrigatórios. 15368 = GitHub Actions: impede que outro app (ou um status criado pela API) satisfaça o check com o mesmo nome. Use null para aceitar qualquer origem."
+  type        = number
+  default     = 15368
+}
+
 variable "required_status_checks" {
   description = "Nomes dos checks do CI que precisam passar antes de mudar a branch padrão (ex.: \"Secret scan (gitleaks)\"). Lista vazia desliga a regra."
   type        = list(string)

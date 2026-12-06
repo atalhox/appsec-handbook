@@ -12,7 +12,21 @@ repositories = {
 require_pull_request = false # mude para true quando o time crescer
 required_approvals   = 1
 
-# Nomes exatos dos jobs, como aparecem na aba Checks do PR.
-# Deixe vazio enquanto uma pessoa trabalha sozinha com push direto na main.
-required_status_checks = []
-# required_status_checks = ["gitleaks", "Markdown (markdownlint)", "Terraform (fmt + validate)"]
+# Nomes exatos dos jobs, como aparecem na aba Checks do PR. Com a lista preenchida,
+# nada entra na branch padrão sem passar no CI (nem push direto: use PR).
+# Lista vazia desliga a regra.
+#
+# Checks do appsec-handbook. "Links (lychee)" fica de fora de propósito: depende de
+# sites de terceiros e uma queda deles bloquearia todos os merges.
+required_status_checks = [
+  "gitleaks",
+  "Markdown (markdownlint)",
+  "Workflows (actionlint + zizmor)",
+  "Terraform (fmt + validate)",
+  "Dockerfiles (hadolint) (configs/docker/Dockerfile.node)",
+  "Dockerfiles (hadolint) (configs/docker/Dockerfile.python)",
+  "Kubernetes (kubeconform)",
+  "Exemplos de código (ruff + tsc + YAML)",
+  "Skills (frontmatter + cópias)",
+  "Site (mkdocs build)",
+]

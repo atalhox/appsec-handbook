@@ -52,7 +52,12 @@ gh api -X PUT repos/<owner>/<repo>/private-vulnerability-reporting
 
 ### Status checks obrigatórios
 
-Preencha `required_status_checks` com os nomes exatos dos jobs (como aparecem na aba *Checks* do PR). Com a lista preenchida, nada entra na branch padrão sem passar no CI, inclusive push direto: por isso o padrão é vazio enquanto uma pessoa trabalha sozinha.
+Preencha `required_status_checks` com os nomes exatos dos jobs (como aparecem na aba *Checks* do PR); o exemplo traz a lista deste repositório. Com a lista preenchida, nada entra na branch padrão sem passar no CI, inclusive push direto: mudanças passam a entrar só por PR.
+
+- Os checks são exigidos **do app GitHub Actions** (`status_checks_integration_id = 15368`), para que outro app ou um status criado pela API com o mesmo nome não libere o merge.
+- A branch do PR precisa estar atualizada com a `main` antes do merge (`strict_required_status_checks_policy`). O Dependabot faz o rebase sozinho.
+- Ao renomear um job (ou um arquivo de uma matriz), atualize a lista no mesmo PR: um check que nunca roda bloqueia todos os merges.
+- Deixe de fora checks que dependem de terceiros (como o de links externos).
 
 ## Estado (state)
 
