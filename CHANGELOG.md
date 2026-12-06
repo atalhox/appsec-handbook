@@ -8,11 +8,19 @@ Se você copiou arquivos para um projeto, procure aqui por **Corrigido** e **Mud
 
 ### Corrigido
 
+- `configs/http-headers/next.config.mjs`: a CSP estática com `script-src 'self'` quebrava o App Router em produção (o Next.js injeta scripts inline para hidratar a página). A CSP saiu do `next.config.mjs` e foi para o novo `next-proxy.mjs`, com nonce por requisição. **Ação:** se você copiou a versão anterior e o site funcionava, confira se alguém não acrescentou `'unsafe-inline'`; para uma CSP efetiva, adote o `proxy.js`.
+- `configs/http-headers/express-helmet.ts`: o middleware de CSRF devolvia 403 a webhooks (sem `Origin` nem `Authorization`), e o `express.json` global consumia o corpo que a rota precisa para verificar a assinatura. Nova opção `applySecurity(app, { webhookPaths: ["/webhooks/"] })`, que exige barra no fim do prefixo. **Ação:** se você recebe webhooks, passe a opção.
+- Skill `security-review`: o `SKILL.md` pedia revisão de Dockerfile, IaC e CI/CD, mas não trazia `cloud-iac.md`. Agora `references/` inclui também `logging-monitoring.md`, `data-privacy.md` e `security-testing.md`.
+
 - O check `Skills` do `validate` falhava na `main` depois dos PRs do Dependabot (#2 e #3), porque `skills/secure-scaffold/assets/` guardava cópias dos Dockerfiles que o Dependabot não atualiza. `assets/` deixou de ser versionado: é gerado por `tools/sync_skill_references.py` e empacotado em cada release (`release.yml`). O check passa a conferir só `references/`.
 - `lychee.toml`: o site do handbook voltou a ser checado, agora que o GitHub Pages está ligado.
 - `configs/docker/Dockerfile.node`: o comentário do distroless não fixa mais a versão 22.
 
 ### Adicionado
+
+- Skill `repo-audit`: audita um repositório inteiro (inventário da superfície de ataque, scanners, revisão manual por área) e corrige cada vulnerabilidade confirmada com teste de regressão, commit separado, nova varredura e relatório. Não age sozinha em segredos vazados, migrações, mudanças de autenticação ou produção.
+- `guidelines/input-validation.md`: exemplo completo de busca de URL sem SSRF em Node (`examples/ssrf-safe-fetch.ts`, checado pelo `tsc` no CI), incluindo IP literal, que não passa pelo `lookup`; seção sobre Zip Slip e zip bomb com exemplos em Python.
+- `guidelines/api-security.md`: seção sobre condições de corrida (TOCTOU, CWE-362) em saldo, cupom e estoque.
 
 - Checks do CI obrigatórios na `main`: `terraform.tfvars.example` traz a lista dos checks deste repositório, e os checks passam a ser exigidos do app GitHub Actions (`status_checks_integration_id`).
 

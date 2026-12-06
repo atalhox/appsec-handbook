@@ -100,6 +100,7 @@ nav:
       - Política de segurança: templates/security-policy.md
   - Skills:
       - skills/README.md
+      - repo-audit: skills/repo-audit/SKILL.md
       - security-review: skills/security-review/SKILL.md
       - threat-modeling: skills/threat-modeling/SKILL.md
       - secure-scaffold: skills/secure-scaffold/SKILL.md

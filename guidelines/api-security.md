@@ -2,7 +2,7 @@
 
 > Última revisão: 2026-12
 
-Referências: [OWASP API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/), [OWASP REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html), [OWASP GraphQL Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html), [OWASP Webhook Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html), [OWASP ASVS 5.0 V4](https://owasp.org/www-project-application-security-verification-standard/).
+Referências: [OWASP API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/), [OWASP REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html), [OWASP GraphQL Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html), [OWASP Webhook Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html), [OWASP ASVS 5.0 V4](https://owasp.org/www-project-application-security-verification-standard/), [CWE-362](https://cwe.mitre.org/data/definitions/362.html).
 
 Autorização (BOLA/IDOR) está em [authorization.md](authorization.md); validação de entrada, em [input-validation.md](input-validation.md). Este guia cobre o que é específico de APIs.
 
@@ -44,12 +44,37 @@ Autorização (BOLA/IDOR) está em [authorization.md](authorization.md); valida�
 - Workers de entrega em rede isolada, sem acesso a serviços internos.
 - Assine cada entrega com timestamp e ID de evento no conteúdo assinado.
 
+### Condições de corrida (TOCTOU)
+
+Duas requisições simultâneas passam pela mesma checagem antes de qualquer uma gravar: o cupom de uso único é usado 20 vezes, o saldo fica negativo, o estoque vende mais do que tem (CWE-362, CWE-367). Rate limit não resolve: 20 requisições paralelas cabem em qualquer limite.
+
+- **Checagem e escrita na mesma operação atômica:** `UPDATE ... WHERE saldo >= :valor` e confira o número de linhas afetadas. Não leia, decida e grave em passos separados.
+- **Restrição no banco** para o que é único: `UNIQUE (cupom_id, usuario_id)`, `CHECK (saldo >= 0)`. O banco é a última linha de defesa.
+- Quando a lógica não cabe numa instrução: transação com `SELECT ... FOR UPDATE` (trava a linha) ou isolamento `SERIALIZABLE` com retry.
+- Locks distribuídos (Redis) só com expiração e token de dono. Prefira a restrição no banco.
+- **Teste com concorrência:** dispare N requisições em paralelo (`Promise.all`, `asyncio.gather`) e confira que só uma teve efeito.
+
+```ts
+// ❌ lê, decide e grava em passos separados: requisições paralelas passam todas pela checagem
+const { balance } = await db.one("SELECT balance FROM wallets WHERE user_id = $1", [userId]);
+if (balance < amount) throw new Error("saldo insuficiente");
+await db.none("UPDATE wallets SET balance = balance - $1 WHERE user_id = $2", [amount, userId]);
+
+// ✅ a condição faz parte da escrita: o banco serializa as atualizações da linha
+const result = await db.result(
+  "UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1",
+  [amount, userId],
+);
+if (result.rowCount !== 1) throw new Error("saldo insuficiente");
+```
+
 ## Nunca faça
 
 - Expor endpoints de debug, `/actuator`, `/metrics`, Swagger/GraphiQL ou versões antigas em produção sem autenticação.
 - Aceitar paginação sem limite (`?limit=1000000`).
 - Validar webhook comparando assinatura com `==` ou verificando depois de parsear o JSON.
 - Usar o ID sequencial do objeto como única "proteção" de acesso.
+- Validar um limite (saldo, estoque, uso único) com um `SELECT` e gravar depois em outra instrução, sem trava nem restrição no banco.
 - Confiar em `X-Forwarded-For` sem configurar quais proxies são confiáveis (ASVS 4.1.3).
 
 ## Exemplo: receber webhook com HMAC, janela de tempo e anti-replay (Express)

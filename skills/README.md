@@ -4,6 +4,7 @@ Skills no formato `SKILL.md` (frontmatter `name` + `description` e instruções 
 
 | Skill | O que faz |
 |---|---|
+| [repo-audit](repo-audit/SKILL.md) | Auditoria de um repositório inteiro e correção das vulnerabilidades, com teste de regressão e relatório |
 | [security-review](security-review/SKILL.md) | Revisão de segurança de código/PR com achados priorizados |
 | [threat-modeling](threat-modeling/SKILL.md) | Threat model STRIDE (com LLM e Agentic Top 10) preenchido a partir de uma feature |
 | [secure-scaffold](secure-scaffold/SKILL.md) | Aplica este baseline a um projeto |
