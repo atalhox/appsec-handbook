@@ -1,9 +1,33 @@
 # Deployment com securityContext restritivo (compatível com Pod Security Standards "restricted").
 # Ref.: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+#
+# A ordem importa: o Namespace vem primeiro, e todo objeto declara metadata.namespace.
+# Assim `kubectl apply -f deployment.yaml` aplica o padrão "restricted" ao pod
+# mesmo sem `-n app`.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: app
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/audit: restricted
+---
+# ServiceAccount dedicada, sem token montado. Se a app precisar da API do
+# Kubernetes, crie um Role/RoleBinding com só os verbos e recursos necessários.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: app
+  namespace: app
+automountServiceAccountToken: false
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: app
+  namespace: app
   labels: { app: app }
 spec:
   replicas: 2
@@ -13,7 +37,7 @@ spec:
     metadata:
       labels: { app: app }
     spec:
-      serviceAccountName: app             # SA dedicada, com RBAC mínimo
+      serviceAccountName: app
       automountServiceAccountToken: false  # habilite só se a app chama a API do K8s
       securityContext:
         runAsNonRoot: true
@@ -43,11 +67,13 @@ spec:
         - name: tmp
           emptyDir: { sizeLimit: 64Mi }
 ---
-# Aplique o padrão "restricted" no namespace
-apiVersion: v1
-kind: Namespace
+# Mantém disponibilidade durante manutenção de nós (drain) sem derrubar todas as réplicas.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
 metadata:
   name: app
-  labels:
-    pod-security.kubernetes.io/enforce: restricted
-    pod-security.kubernetes.io/warn: restricted
+  namespace: app
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app: app }

@@ -1,5 +1,7 @@
 # Docker
 
+> Última revisão: 2026-12
+
 Referências: [OWASP Docker Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html), [CIS Docker Benchmark](https://www.cisecurity.org/benchmark/docker).
 
 ## Checklist

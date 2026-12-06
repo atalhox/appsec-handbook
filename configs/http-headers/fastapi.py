@@ -1,13 +1,22 @@
-"""FastAPI: headers de segurança, CORS restrito e hosts confiáveis."""
+"""FastAPI: headers de segurança, CORS restrito e hosts confiáveis.
+
+Rode o Uvicorn com --no-server-header: o header `server: uvicorn` é escrito pelo
+servidor depois do middleware, então não dá para removê-lo aqui.
+"""
 import os
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 
-# Desligue a documentação interativa em produção, se ela não for pública
-is_prod = os.getenv("ENV") == "production"
-app = FastAPI(docs_url=None if is_prod else "/docs", redoc_url=None, openapi_url=None if is_prod else "/openapi.json")
+# Falhe fechado: a documentação interativa só liga quando o ambiente diz
+# explicitamente que é desenvolvimento. Variável ausente = produção.
+is_dev = os.getenv("ENV") == "development"
+app = FastAPI(
+    docs_url="/docs" if is_dev else None,
+    redoc_url=None,
+    openapi_url="/openapi.json" if is_dev else None,
+)
 
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=os.getenv("ALLOWED_HOSTS", "localhost").split(","))
 app.add_middleware(
@@ -33,8 +42,8 @@ async def security_headers(request: Request, call_next):
     response = await call_next(request)
     for k, v in SECURITY_HEADERS.items():
         response.headers.setdefault(k, v)
-    if "server" in response.headers:
-        del response.headers["server"]
     return response
 
-# Rode atrás de um proxy com TLS. Ex.: uvicorn app:app --proxy-headers --forwarded-allow-ips="<ip do proxy>"
+
+# Rode atrás de um proxy com TLS. Ex.:
+#   uvicorn app:app --no-server-header --proxy-headers --forwarded-allow-ips="<ip do proxy>"
