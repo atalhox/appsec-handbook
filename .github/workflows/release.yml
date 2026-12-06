@@ -1,0 +1,40 @@
+name: release
+
+# Ao publicar um release, anexa cada skill empacotada (SKILL.md + references/ + assets/).
+# assets/ não fica no Git (é gerado de configs/), então o pacote do release é a forma
+# de instalar uma skill completa sem clonar o repositório.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # anexar arquivos ao release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Gerar references/ e assets/
+        run: python3 tools/sync_skill_references.py
+      - name: Empacotar cada skill (.zip com a pasta da skill na raiz)
+        run: |
+          mkdir dist
+          cd skills
+          for d in */; do
+            name="${d%/}"
+            zip -qr "../dist/${name}.zip" "$name"
+          done
+          cd ../dist && sha256sum ./*.zip > SHA256SUMS.txt
+      - name: Anexar ao release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/*.zip dist/SHA256SUMS.txt --clobber

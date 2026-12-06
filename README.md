@@ -30,9 +30,9 @@ Este repositório reúne, em um só lugar:
 ### Usando com agentes de IA
 
 - **Num projeto seu:** copie [`AGENTS.md`](AGENTS.md) para a raiz do projeto. Agentes como Codex, Cursor e outros leem `AGENTS.md` automaticamente. No Claude Code, coloque a linha `@AGENTS.md` no `CLAUDE.md` para importar o arquivo (um link Markdown comum não é carregado).
-- **Skills:** copie as pastas de [`skills/`](skills/) para o diretório de skills do seu agente (por exemplo, `.claude/skills/` no Claude Code). Cada skill é autocontida: leva junto os guias de que precisa.
+- **Skills:** copie as pastas de [`skills/`](skills/) para o diretório de skills do seu agente (por exemplo, `.claude/skills/` no Claude Code). Cada skill é autocontida: leva junto os guias e modelos de que precisa. Instale pelo pacote `.zip` de cada [release](https://github.com/atalhox/appsec-handbook/releases) ou veja [`skills/README.md`](skills/README.md).
 - **Como base de conhecimento (RAG):** os arquivos são Markdown simples, com um tema por arquivo, prontos para indexar.
-- **Como site:** o conteúdo também é publicado com busca em <https://atalhox.github.io/appsec-handbook/> (ver [`mkdocs.yml`](mkdocs.yml)).
+- **Como site:** o conteúdo também está publicado, com busca, em <https://atalhox.github.io/appsec-handbook/> (ver [`mkdocs.yml`](mkdocs.yml)).
 - **Fixando uma versão:** use um release (tag `vAAAA.MM.N`) como submódulo ou referência, e acompanhe as mudanças no [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Estrutura

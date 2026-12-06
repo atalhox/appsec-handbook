@@ -5,7 +5,7 @@ description: Aplica o baseline de segurança a um projeto novo ou existente, adi
 
 # Secure scaffold
 
-Os arquivos-modelo estão em `assets/` e o checklist em `references/` (dentro desta skill). Remova a linha de comentário `<!-- Cópia gerada ... -->` dos arquivos Markdown ao copiá-los.
+Os arquivos-modelo estão em `assets/` e o checklist em `references/` (dentro desta skill). Se `assets/` não existir, a skill foi copiada de um clone sem gerar os arquivos: peça para rodar `python3 tools/sync_skill_references.py` no handbook, ou instale o pacote do release. Remova a linha de comentário `<!-- Cópia gerada ... -->` dos arquivos Markdown ao copiá-los.
 
 Aplique o baseline deste handbook ao projeto atual. **Não sobrescreva** arquivos existentes sem mostrar o diff e confirmar.
 

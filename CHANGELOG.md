@@ -6,6 +6,17 @@ Se você copiou arquivos para um projeto, procure aqui por **Corrigido** e **Mud
 
 ## Não lançado
 
+### Corrigido
+
+- O check `Skills` do `validate` falhava na `main` depois dos PRs do Dependabot (#2 e #3), porque `skills/secure-scaffold/assets/` guardava cópias dos Dockerfiles que o Dependabot não atualiza. `assets/` deixou de ser versionado: é gerado por `tools/sync_skill_references.py` e empacotado em cada release (`release.yml`). O check passa a conferir só `references/`.
+- `lychee.toml`: o site do handbook voltou a ser checado, agora que o GitHub Pages está ligado.
+- `configs/docker/Dockerfile.node`: o comentário do distroless não fixa mais a versão 22.
+
+### Mudou
+
+- Imagens base dos exemplos atualizadas pelo Dependabot: `node:26-bookworm-slim` (Node.js 26, LTS desde outubro de 2026) e `python:3.15-slim` (Python 3.15.0, lançado em outubro de 2026).
+- Instalação das skills: pelo `.zip` de cada release ou gerando `assets/` antes de copiar de um clone.
+
 ## v2026.12.0 - 2026-12-06
 
 ### Corrigido

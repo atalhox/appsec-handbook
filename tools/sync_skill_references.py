@@ -1,11 +1,15 @@
 """Copia para dentro de cada skill os arquivos do handbook que ela usa.
 
-Assim, `cp -r skills/<nome> ~/.claude/skills/` leva tudo junto e a skill funciona
-fora deste repositório. Links relativos das cópias viram URLs absolutas do GitHub.
+- `references/` (guias em Markdown) é versionado no Git e conferido no CI.
+- `assets/` (arquivos de configuração) NÃO é versionado: é gerado na hora, porque
+  o Dependabot atualiza os originais em configs/ e uma cópia versionada ficaria
+  sempre para trás. Os releases trazem cada skill empacotada com os assets.
+
+Links relativos das cópias viram URLs absolutas do GitHub.
 
 Uso:
-  python3 tools/sync_skill_references.py          # atualiza as cópias
-  python3 tools/sync_skill_references.py --check  # só confere (CI); sai com 1 se houver diferença
+  python3 tools/sync_skill_references.py          # gera references/ e assets/
+  python3 tools/sync_skill_references.py --check  # confere references/ (CI); sai com 1 se houver diferença
 """
 from __future__ import annotations
 
@@ -85,6 +89,8 @@ def main() -> int:
     stale: list[str] = []
     for skill, files in MAPPING.items():
         for dest_rel, src_rel in files.items():
+            if check and dest_rel.startswith("assets/"):
+                continue  # gerado, fora do Git
             dest = ROOT / "skills" / skill / dest_rel
             content = render(src_rel)
             if dest.is_file() and dest.read_text(encoding="utf-8") == content:

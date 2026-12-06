@@ -12,15 +12,20 @@ Skills no formato `SKILL.md` (frontmatter `name` + `description` e instruções 
 
 ## Instalação
 
-Cada skill é **autocontida**: os guias e modelos que ela usa estão dentro da própria pasta, em `references/` e `assets/`. Basta copiar a pasta.
+Cada skill é **autocontida**: os guias e modelos que ela usa ficam dentro da própria pasta, em `references/` e `assets/`.
+
+**Opção 1: pacote do release (recomendado).** Cada [release](https://github.com/atalhox/appsec-handbook/releases) traz um `.zip` por skill, já com `references/` e `assets/`, e um `SHA256SUMS.txt` para conferir.
 
 ```bash
-# Claude Code: skills do projeto
-mkdir -p .claude/skills
-cp -r skills/* .claude/skills/
+sha256sum --check --ignore-missing SHA256SUMS.txt
+unzip security-review.zip -d ~/.claude/skills/   # ou .claude/skills/ no projeto
+```
 
-# Ou para todos os seus projetos
-cp -r skills/* ~/.claude/skills/
+**Opção 2: a partir de um clone.** `assets/` não fica no Git (é gerado de `configs/`), então gere antes de copiar:
+
+```bash
+python3 tools/sync_skill_references.py
+mkdir -p .claude/skills && cp -r skills/* .claude/skills/   # ou ~/.claude/skills/
 ```
 
 ## Para quem mantém este repositório
@@ -31,4 +36,5 @@ Os arquivos em `references/` e `assets/` são **cópias geradas** dos originais 
 python3 tools/sync_skill_references.py
 ```
 
-O CI (`validate.yml`) falha se alguma cópia estiver desatualizada e confere o frontmatter de cada skill ([`tools/check_skills.py`](../tools/check_skills.py)).
+- `references/` (guias em Markdown) é versionado. O CI (`validate.yml`) falha se estiver desatualizado e confere o frontmatter de cada skill ([`tools/check_skills.py`](../tools/check_skills.py)).
+- `assets/` (configurações) **não** é versionado: os originais em `configs/` são atualizados pelo Dependabot, e uma cópia no Git quebraria o CI a cada PR dele. O workflow [`release.yml`](../.github/workflows/release.yml) gera e empacota tudo a cada release.
