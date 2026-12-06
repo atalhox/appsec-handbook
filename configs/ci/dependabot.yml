@@ -5,7 +5,7 @@ updates:
     directory: /
     schedule: { interval: weekly }
     cooldown:
-      default-days: 3
+      default-days: 7
     groups:
       actions: { patterns: ["*"] }
 
@@ -13,7 +13,7 @@ updates:
     directory: /
     schedule: { interval: weekly }
     cooldown:
-      default-days: 3 # espera alguns dias antes de propor versões recém-publicadas
+      default-days: 7 # espera uma semana antes de propor versões recém-publicadas (mínimo exigido pela regra do Semgrep p/default)
     groups:
       minor-and-patch:
         update-types: [minor, patch]
@@ -22,7 +22,7 @@ updates:
     directory: /
     schedule: { interval: weekly }
     cooldown:
-      default-days: 3
+      default-days: 7
 
   - package-ecosystem: docker
     directory: /
@@ -33,7 +33,7 @@ updates:
     directory: /
     schedule: { interval: weekly }
     cooldown:
-      default-days: 3
+      default-days: 7
 
   # Providers e módulos do Terraform/OpenTofu. Ajuste o diretório.
   - package-ecosystem: terraform

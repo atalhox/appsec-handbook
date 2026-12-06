@@ -72,6 +72,8 @@ Rode o que estiver disponível e anote versão e resultado de cada um. O que nã
 | IaC, container e configuração | `trivy fs --scanners vuln,misconfig --severity CRITICAL,HIGH .`, `hadolint Dockerfile` |
 | Workflows do GitHub Actions | `zizmor .github/workflows` |
 
+Se o registro de regras do Semgrep (`semgrep.dev`) estiver bloqueado na rede, clone `https://github.com/semgrep/semgrep-rules` e aponte para as pastas da linguagem (`--config semgrep-rules/javascript --config semgrep-rules/typescript`). Diga no relatório que as regras não foram as mesmas do CI.
+
 Resultado de scanner é **hipótese**: confirme cada um no passo 5. Scanners quase nunca acham falhas de autorização nem de lógica de negócio, então o passo 4 continua obrigatório.
 
 ## 4. Revise manualmente
@@ -107,7 +109,7 @@ Da maior severidade para a menor, **um achado por vez**:
 
 1. **Teste primeiro.** Escreva um teste que reproduz o ataque e falha antes da correção (por exemplo: usuário B lê o documento de A e recebe 200). Use o framework de testes do projeto (`references/security-testing.md`). Se o projeto não tem testes, crie o mínimo para aquele caso ou, se isso exigir montar uma infraestrutura inteira, descreva a reprodução manual no relatório.
 2. **Corrija a causa**, seguindo o guia da área, com a menor mudança que resolve. Se o mesmo padrão se repete em muitos lugares, prefira um controle central (middleware, policy, helper de query) a remendos espalhados; se isso virar uma refatoração grande, pergunte antes.
-3. **Verifique:** o teste novo passa, a suíte inteira continua como estava no passo 1, lint, typecheck e build passam.
+3. **Verifique:** o teste novo passa, a suíte inteira continua como estava no passo 1, lint, typecheck e build passam. Se você adicionar um workflow de CI, rode-o de verdade (abra o PR e confira os checks): um check que nunca passou bloqueia todo PR seguinte.
 4. **Commit separado** por achado: `fix(security): <título curto> (F-03, CWE-639)`. Nenhum segredo na mensagem.
 
 Anote no achado se a correção **muda comportamento visível** (404 no lugar de 200, header novo exigido, CSP que pode bloquear scripts, limite de requisições). Quem revisa precisa saber.
