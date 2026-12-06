@@ -1,0 +1,111 @@
+# Site do handbook: https://atalhox.github.io/appsec-handbook/
+# O diretório docs/ é gerado por tools/build_site.py a partir das pastas do repositório.
+site_name: AppSec Handbook
+site_description: Baseline de segurança de aplicações, pronto para pessoas e agentes de IA
+site_url: https://atalhox.github.io/appsec-handbook/
+repo_url: https://github.com/atalhox/appsec-handbook
+repo_name: atalhox/appsec-handbook
+edit_uri: edit/main/
+copyright: Documentação CC BY 4.0 · Código MIT
+docs_dir: docs
+# O MkDocs exclui "/templates/" e arquivos ocultos por padrão. Aqui templates/ é conteúdo.
+exclude_docs: |
+  !/templates/
+  !.dockerignore
+
+theme:
+  name: material
+  language: pt-BR
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: { icon: material/brightness-7, name: Modo escuro }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: { icon: material/brightness-4, name: Modo claro }
+
+plugins:
+  - search:
+      lang: pt
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist: { custom_checkbox: true }
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: info
+    unrecognized_links: info
+
+nav:
+  - Início: index.md
+  - AGENTS.md: AGENTS.md
+  - Standards:
+      - standards/README.md
+      - OWASP Top 10 (2025): standards/owasp-top10.md
+      - API Security Top 10 (2023): standards/owasp-api-top10.md
+      - LLM Top 10 (2025): standards/owasp-llm-top10.md
+      - Agentic Top 10 (2026): standards/owasp-agentic-top10.md
+      - ASVS 5.0: standards/asvs-checklist.md
+      - MASVS: standards/masvs-mobile.md
+      - CWE: standards/cwe.md
+  - Guias:
+      - guidelines/README.md
+      - Autenticação: guidelines/authentication.md
+      - Autorização: guidelines/authorization.md
+      - Validação de entrada: guidelines/input-validation.md
+      - Segredos: guidelines/secrets-management.md
+      - Criptografia: guidelines/cryptography.md
+      - Logs e monitoramento: guidelines/logging-monitoring.md
+      - Tratamento de erros: guidelines/error-handling.md
+      - APIs e webhooks: guidelines/api-security.md
+      - Agentes de IA e MCP: guidelines/ai-agents.md
+      - Nuvem e IaC: guidelines/cloud-iac.md
+      - Dependências: guidelines/dependencies.md
+      - Testes de segurança: guidelines/security-testing.md
+      - Gestão de vulnerabilidades: guidelines/vulnerability-management.md
+      - Privacidade (LGPD): guidelines/data-privacy.md
+  - Configs:
+      - configs/README.md
+      - Headers HTTP: configs/http-headers/README.md
+      - Docker: configs/docker/README.md
+      - Kubernetes: configs/kubernetes/README.md
+      - CI/CD: configs/ci/README.md
+      - Pre-commit: configs/pre-commit/README.md
+      - GitHub em Terraform: configs/github/terraform/README.md
+  - Checklists:
+      - checklists/README.md
+      - Novo projeto: checklists/new-project.md
+      - Revisão de PR: checklists/pr-review.md
+      - Antes do release: checklists/pre-release.md
+  - Templates:
+      - templates/README.md
+      - Threat model: templates/threat-model.md
+      - Spec de segurança: templates/security-spec.md
+      - Resposta a incidentes: templates/incident-response.md
+      - Política de segurança: templates/security-policy.md
+  - Skills:
+      - skills/README.md
+      - security-review: skills/security-review/SKILL.md
+      - threat-modeling: skills/threat-modeling/SKILL.md
+      - secure-scaffold: skills/secure-scaffold/SKILL.md
+      - secret-leak-response: skills/secret-leak-response/SKILL.md
+      - dependency-review: skills/dependency-review/SKILL.md
+  - Sobre:
+      - Segurança: SECURITY.md
+      - Contribuindo: CONTRIBUTING.md
+      - Changelog: CHANGELOG.md

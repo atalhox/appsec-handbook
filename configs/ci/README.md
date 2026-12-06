@@ -1,5 +1,7 @@
 # CI/CD (GitHub Actions)
 
+> Última revisão: 2026-12
+
 | Arquivo | Destino no seu projeto | O que faz |
 |---|---|---|
 | [security.yml](security.yml) | `.github/workflows/security.yml` | gitleaks, Semgrep, CodeQL, dependency review e Trivy |
