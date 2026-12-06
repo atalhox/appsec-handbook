@@ -138,8 +138,8 @@ jobs:
           enable-cache: false
       - name: ruff (Python)
         run: uvx ruff@0.17.6 check configs guidelines skills
-      - name: YAML válido
-        run: uvx --from pyyaml==6.0.4 python -c "import sys,yaml,glob; [list(yaml.safe_load_all(open(f))) for f in glob.glob('**/*.y*ml', recursive=True) if 'node_modules' not in f]"
+      - name: YAML válido (mkdocs.yml usa tags Python e é checado pelo build do site)
+        run: uvx --from pyyaml==6.0.4 python -c "import sys,yaml,glob; [list(yaml.safe_load_all(open(f))) for f in glob.glob('**/*.y*ml', recursive=True) if 'node_modules' not in f and f != 'mkdocs.yml']"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24

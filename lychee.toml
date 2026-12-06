@@ -14,4 +14,8 @@ exclude = [
   'example\.com',
   # Página de reporte privado exige login
   'github\.com/.*/security/advisories/new',
+  # Bloqueia conexões de fora do Brasil (runners do GitHub); o link é o oficial da LGPD
+  'planalto\.gov\.br',
+  # Site do handbook: existe depois que o GitHub Pages for ligado (workflow site.yml)
+  '^https://atalhox\.github\.io/appsec-handbook',
 ]
